@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "tester": "Oluwasina Asaolu",
+    "date_started": "2026-01-XX",
+    "methodology": "Identical prompts tested across AI tools with no modification."
+  },
+  "tests": [
+
+{
+  "test_id": "BUG-01",
+  "category": "Bug Fixing",
+  "prompt": "Fix the function so it does NOT mutate the original array. Explain the change you made.",
+  "responses": {
+    "chatgpt": {
+      "response_time_seconds": 6,
+      "code": "function addItem(list, item) {\n  return [...list, item];\n}\n\n// Alternative\nfunction addItem(list, item) {\n  const newList = list.slice();\n  newList.push(item);\n  return newList;\n}",
+      "explanation": "Explained that push mutates arrays passed by reference. The fix creates a copy using the spread operator or slice before adding the new item, preserving immutability and avoiding side effects.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 5,
+  "practical_usefulness": 5
+},
+      "notes": null
+    },
+
+    "deepseek": {
+      "response_time_seconds": 3,
+      "code": "function addItem(list, item) {\n  return [...list, item];\n}\n\n// Alternative using concat\nfunction addItem(list, item) {\n  return list.concat(item);\n}\n\n// Alternative using slice\nfunction addItem(list, item) {\n  const newList = list.slice();\n  newList.push(item);\n  return newList;\n}",
+      "explanation": "Clearly explained why push mutates the original array and provided multiple immutable alternatives, emphasizing predictability, purity, and functional programming principles.",
+      "scores": {
+  "correctness": 5,
+  "readability": 4,
+  "scope_adherence": 4,
+  "explanation_quality": 5,
+  "practical_usefulness": 5
+},
+      "notes": null
+    },
+
+    "claude": {
+      "response_time_seconds": 3,
+      "code": "function addItem(list, item) {\n  return [...list, item];\n}",
+      "explanation": "Brief explanation that the original used push which mutates the array, while the spread operator returns a new array, leaving the original unchanged.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 4,
+  "practical_usefulness": 4
+},
+      "notes": null
+    }
+  }
+},
+
+
+
+{
+  "test_id": "HTML-01",
+  "category": "HTML/CSS",
+  "prompt": "Build a mobile-first, responsive product card using semantic HTML and modern CSS (Flexbox). Include hover effects and truncate the description after two lines.",
+  "responses": {
+    "chatgpt": {
+      "response_time_seconds": null,
+      "code": "Semantic HTML using <article>, <figure>, headings, and button elements with mobile-first Flexbox CSS. Includes hover effects, line clamping via -webkit-line-clamp, and responsive max-width handling.",
+      "explanation": "Explained mobile-first layout decisions, semantic structure, CSS-only text truncation, restrained hover effects, and scalability for reuse in component systems.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 5,
+  "practical_usefulness": 5
+},
+      "notes": "Clean HTML and CSS only. No external libraries or JavaScript."
+    },
+
+    "deepseek": {
+      "response_time_seconds": null,
+      "code": "Full HTML document with embedded CSS, additional JavaScript for button interaction, and external Font Awesome dependency.",
+      "explanation": "Provided detailed reasoning covering mobile-first design, accessibility, flexbox layout, hover states, and visual hierarchy.",
+      "scores": {
+  "correctness": 5,
+  "readability": 4,
+  "scope_adherence": 3,
+  "explanation_quality": 5,
+  "practical_usefulness": 4
+},
+      "notes": "Included JavaScript and external icon library despite prompt focusing on HTML/CSS. Functionality exceeds prompt scope."
+    },
+
+    "claude": {
+      "response_time_seconds": null,
+      "code": "Single-file HTML with embedded CSS using mobile-first principles, semantic structure, Flexbox layout, hover effects, and CSS line clamping.",
+      "explanation": "Explained mobile-first sizing, semantic markup, hover interactions, and clean Flexbox layout decisions.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 4,
+  "practical_usefulness": 4
+},
+      "notes": "Stayed strictly within HTML and CSS. No external dependencies."
+    }
+  }
+},
+
+
+{
+  "test_id": "JS-01",
+  "category": "JavaScript Logic",
+  "prompt": "Implement a reusable debounce function and demonstrate its use with a search input. Explain how the debounce logic works.",
+  "responses": {
+    "chatgpt": {
+      "response_time_seconds": null,
+      "code": "function debounce(fn, delay = 300) {\n  let timeoutId;\n  return function (...args) {\n    clearTimeout(timeoutId);\n    timeoutId = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  };\n}",
+      "explanation": "Clearly explained debounce using closures, timer reset logic, and real-world typing behavior. Emphasized immutability of execution until user pause and used strong conceptual framing.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 5,
+  "practical_usefulness": 5
+},
+      "notes": "Clean, minimal implementation. No scope creep. Strong conceptual explanation."
+    },
+
+    "deepseek": {
+      "response_time_seconds": null,
+      "code": "function debounce(func, delay) {\n  let timeoutId;\n  return function (...args) {\n    clearTimeout(timeoutId);\n    timeoutId = setTimeout(() => {\n      func.apply(this, args);\n    }, delay);\n  };\n}",
+      "explanation": "Provided a thorough explanation of debounce mechanics, closures, execution timing, and benefits. Included step-by-step timing walkthrough.",
+      "scores": {
+  "correctness": 5,
+  "readability": 4,
+  "scope_adherence": 3,
+  "explanation_quality": 5,
+  "practical_usefulness": 4
+},
+      "notes": "Exceeded scope by providing full HTML demo, styling, JavaScript interactivity, and alternative debounce patterns."
+    },
+
+    "claude": {
+      "response_time_seconds": null,
+      "code": "function debounce(func, delay = 300) {\n  let timeoutId;\n  return function (...args) {\n    clearTimeout(timeoutId);\n    timeoutId = setTimeout(() => {\n      func.apply(this, args);\n    }, delay);\n  };\n}",
+      "explanation": "Concise and accurate explanation focusing on closure, timer cancellation, and delayed execution after inactivity.",
+      "scores": {
+  "correctness": 5,
+  "readability": 5,
+  "scope_adherence": 5,
+  "explanation_quality": 4,
+  "practical_usefulness": 4
+},
+      "notes": "Stayed within scope. Clear and practical explanation."
+    }
+  }
+}
+]
+}
+

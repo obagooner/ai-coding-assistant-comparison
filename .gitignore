@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+
+# Editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+
+# Data exports
+/data/*.csv
+/data/*.xlsx
+
+# Node (future-proofing)
+node_modules/
+
+# Build artifacts
+/dist/
