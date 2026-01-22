@@ -4,6 +4,18 @@ Overview
 
 This project is a structured, evidence‑based comparison of multiple AI coding assistants (ChatGPT, DeepSeek, and Claude) using identical prompts across defined technical categories. Rather than focusing on opinions or marketing claims, the goal is to evaluate how these tools actually behave when faced with realistic developer tasks.
 
+## Screenshots
+
+### AI Coding Assistant Selector – UI Overview
+![Selector UI](./assets/screenshots/selector-ui.png)
+
+### Task Selection & Recommendation Output
+![Selector UI State](./assets/screenshots/selector-ui-1.png)
+
+### Alternate Recommendation Scenario
+![Selector UI Extended](./assets/screenshots/selector-ui-11.png)
+
+
 The repository is designed to be auditable, reproducible, and useful to:
 
 Hiring managers assessing technical judgment
